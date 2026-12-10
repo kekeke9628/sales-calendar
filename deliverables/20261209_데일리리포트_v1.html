@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데일리리포트 정리 — 기준일 2026년 12월 8일</title><style>
+:root{--ink:#1a1a1a;--muted:#666;--line:#e3e3e3;--bg:#f7f7f5;--card:#fff;
+--accent:#8f1d2c;--accent2:#f3e9ea;--ok:#1e7e34;--warn:#9a6a00;--warnbg:#fff8e6;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+font-size:15px;line-height:1.65}
+header{background:#222;color:#fff;padding:28px 24px 22px}
+header .kicker{font-size:13px;letter-spacing:.08em;color:#ffb3ba;text-transform:uppercase}
+header h1{margin:6px 0 4px;font-size:26px;line-height:1.3}
+header p{margin:0;color:#cfcfcf;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 18px}
+.card h2{margin:0 0 10px;font-size:19px;border-bottom:2px solid var(--accent);padding-bottom:8px}
+.card h3{margin:18px 0 6px;font-size:16px}
+.meta{color:var(--muted);font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .v{font-size:21px;font-weight:700}
+.kpi .l{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f0efec;font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:#faf6f0}
+tr:nth-child(even) td{background:#fbfbfa}
+tr.total:nth-child(even) td{background:#faf6f0}
+.msg{border-left:3px solid var(--accent);padding:8px 12px;margin:10px 0;background:#fdfafa}
+.msg .who{font-weight:600}
+.msg .time{color:var(--muted);font-size:13px;margin-left:6px}
+.msg p{margin:4px 0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--accent2);color:var(--accent);margin-left:6px}
+.tag.gray{background:#eee;color:#555}
+.tag.warn{background:var(--warnbg);color:var(--warn)}
+.note{background:var(--warnbg);border:1px solid #f0dfae;border-radius:10px;padding:12px 16px;font-size:14px;margin:12px 0}
+.ok{background:#eef7f0;border:1px solid #bfe0c8;border-radius:10px;padding:12px 16px;font-size:14px;margin:12px 0}
+.foot{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.search{width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--line);border-radius:8px;margin:8px 0 12px}
+.wrap{overflow-x:auto}
+@media(max-width:640px){header h1{font-size:21px}.card{padding:16px}}
+@media print{body{background:#fff}header{background:#fff;color:#000}header p{color:#444}.card{break-inside:avoid;border-color:#ccc}}
+</style></head>
+<body><header><div class="kicker">DAILY REPORT · 기준일 20261208</div>
+<h1>데일리리포트 정리 — 기준일 2026년 12월 8일</h1><p>MicroStrategy 데일리리포트 4종 (12/9 07:05~07:15 수신, 수치 미확인 — 맥 오프라인) + [여주점 일일 업무보고] 2026-12-09</p></header>
+<main>
+<div class="kpis"><div class="kpi"><div class="v">미확인</div><div class="l">여주 매출 12/08 (맥 오프라인)</div></div><div class="kpi"><div class="v">9억 2,053만원</div><div class="l">여주 매출 12/07 (전일 확정값)</div></div><div class="kpi"><div class="v">미확인</div><div class="l">전점 매출 12/08 (맥 오프라인, 참고)</div></div><div class="kpi"><div class="v">미확인</div><div class="l">전점 입차 12/08 (맥 오프라인, 참고)</div></div></div>
+<div class="note"><b>12/08 수치 미확인 — 맥북 오프라인.</b>
+MicroStrategy 데일리리포트 4종은 12/9 07:05~07:15 수신됐으나(기준일 20261208), 맥북이 오프라인(마지막 접속 2026-12-09 07:03 KST, Aside HOST_OFFLINE)이라 Ego Lite Outlook PDF 미리보기를 열 수 없어 매출·입차·브랜드·쿠폰북 12/08 수치를 확인하지 못했습니다. 시도한 경로: Aside 깨우기(HOST_OFFLINE으로 실패), Gmail 전달본 검색(0건), 매출 시트·Supabase 재조회(12/07까지만 입력됨). 로기 13:00 회차 판독을 지시 원장 행 43195103-2e9f-8197-bbf4-fa79f4ff38f2에 요청해 두었고, 판독되면 v2로 수치를 채웁니다. 맥이 복구되면 뮤즈가 직접 판독합니다. 아래 표는 12/07자 PDF(2026-12-08 확인분) 기준이며, 12/08자 PDF의 재작성 여부는 미확인입니다.
+</div>
+
+<div class="ok"><b>검증 게이트 — 12/07자 PDF 기준 표 행·열 합계 일치.</b>
+매출 일별 12/01~12/07 전 행 합계 및 합계행(전점 30,601,082,029원)이 12/07자 PDF 합계행과 차이 0으로 대사 완료. 입차 일별 12/01~12/07 전 행 합계 대사 완료. 여주 12/07 매출 920,534,614원·입차 3,043대는 매출 캘린더(Supabase daily_metrics 재조회)와 일치, 목표 13.4억원(1,340,000,000원) 대비 68.7% 달성. 12월 1~7일 누계 여주 매출 12,271,795,269원·입차 32,255대(12/07자 PDF 기준 산출).
+</div>
+
+<div class="card"><h2>매출 일별 전점 (원, 세 제외) — 12/07자 PDF 기준</h2>
+<div class="wrap"><table>
+<tr><th>일자</th><th class="num">여주</th><th class="num">파주</th><th class="num">부산</th><th class="num">시흥</th><th class="num">제주</th><th class="num">빌리지</th><th class="num">합계</th></tr>
+<tr><td>20261201</td><td class="num">1,304,520,909</td><td class="num">460,232,076</td><td class="num">417,540,185</td><td class="num">596,839,819</td><td class="num">92,521,999</td><td class="num">79,720,505</td><td class="num">2,951,375,493</td></tr><tr><td>20261202</td><td class="num">1,267,034,328</td><td class="num">420,015,522</td><td class="num">400,726,683</td><td class="num">607,815,229</td><td class="num">84,715,537</td><td class="num">98,927,088</td><td class="num">2,879,234,387</td></tr><tr><td>20261203</td><td class="num">1,388,598,590</td><td class="num">463,543,539</td><td class="num">430,389,441</td><td class="num">600,384,856</td><td class="num">119,275,181</td><td class="num">71,153,731</td><td class="num">3,073,345,338</td></tr><tr><td>20261204</td><td class="num">1,753,935,632</td><td class="num">572,087,812</td><td class="num">564,047,428</td><td class="num">769,233,159</td><td class="num">88,839,930</td><td class="num">86,237,313</td><td class="num">3,834,381,274</td></tr><tr><td>20261205</td><td class="num">2,321,146,937</td><td class="num">1,371,568,961</td><td class="num">1,149,513,777</td><td class="num">1,500,770,495</td><td class="num">206,015,964</td><td class="num">132,057,773</td><td class="num">6,681,073,907</td></tr><tr><td>20261206</td><td class="num">3,316,024,259</td><td class="num">1,885,612,374</td><td class="num">1,341,519,087</td><td class="num">2,227,493,230</td><td class="num">164,988,038</td><td class="num">157,066,080</td><td class="num">9,092,703,068</td></tr><tr><td>20261207</td><td class="num">920,534,614</td><td class="num">300,604,132</td><td class="num">288,906,850</td><td class="num">445,043,851</td><td class="num">85,079,245</td><td class="num">48,799,870</td><td class="num">2,088,968,562</td></tr><tr><td>20261208</td><td class="num">미확인</td><td class="num">미확인</td><td class="num">미확인</td><td class="num">미확인</td><td class="num">미확인</td><td class="num">미확인</td><td class="num">미확인</td></tr><tr class="total"><td>합계 (12/01~12/07)</td><td class="num">12,271,795,269</td><td class="num">5,473,664,416</td><td class="num">4,592,643,451</td><td class="num">6,747,580,639</td><td class="num">841,435,894</td><td class="num">673,962,360</td><td class="num">30,601,082,029</td></tr>
+</table></div>
+<p class="meta">출처: 데일리리포트_매출_일별_전점 (기준일 20261207, 2026-12-08 확인). 단위: 원, 세 제외. 12/04~12/06은 12/07자 PDF 재작성값 반영분. 12/08 행과 12/08자 PDF 재작성 여부는 맥 오프라인으로 미확인.</p></div>
+
+<div class="card"><h2>브랜드별 12/08 — 미확인</h2>
+<p>브랜드별 12/08 상위 20위와 보고서 1면 합계는 맥 오프라인으로 확인하지 못했습니다. 판독 후 v2로 채웁니다. (전일 12/07 브랜드표는 20261208_데일리리포트 파일 참조 — 1위 Prada 109,045,033원.)</p>
+</div>
+
+<div class="card"><h2>입차 일별 전점 (대) — 12/07자 PDF 기준</h2>
+<div class="wrap"><table>
+<tr><th>일자</th><th>요일</th><th class="num">여주</th><th class="num">파주</th><th class="num">부산</th><th class="num">시흥</th><th class="num">합계</th></tr>
+<tr><td>12/01</td><td>화</td><td class="num">3,595</td><td class="num">1,614</td><td class="num">2,502</td><td class="num">4,361</td><td class="num">12,072</td></tr><tr><td>12/02</td><td>수</td><td class="num">3,605</td><td class="num">1,765</td><td class="num">2,581</td><td class="num">4,377</td><td class="num">12,328</td></tr><tr><td>12/03</td><td>목</td><td class="num">3,580</td><td class="num">2,274</td><td class="num">2,487</td><td class="num">4,232</td><td class="num">12,573</td></tr><tr><td>12/04</td><td>금</td><td class="num">4,618</td><td class="num">2,834</td><td class="num">3,036</td><td class="num">4,801</td><td class="num">15,289</td></tr><tr><td>12/05</td><td>토</td><td class="num">5,629</td><td class="num">5,474</td><td class="num">4,530</td><td class="num">6,891</td><td class="num">22,524</td></tr><tr><td>12/06</td><td>일</td><td class="num">8,185</td><td class="num">7,608</td><td class="num">5,688</td><td class="num">10,237</td><td class="num">31,718</td></tr><tr><td>12/07</td><td>월</td><td class="num">3,043</td><td class="num">928</td><td class="num">2,050</td><td class="num">3,625</td><td class="num">9,646</td></tr><tr><td>12/08</td><td>화</td><td class="num">미확인</td><td class="num">미확인</td><td class="num">미확인</td><td class="num">미확인</td><td class="num">미확인</td></tr><tr class="total"><td>합계 (12/01~12/07)</td><td></td><td class="num">32,255</td><td class="num">22,497</td><td class="num">22,874</td><td class="num">38,524</td><td class="num">116,150</td></tr>
+</table></div>
+<p class="meta">출처: 데일리리포트_입차_일별_여주 (기준일 20261207, 2026-12-08 확인). 12/08 행은 미확인.</p></div>
+
+<div class="card"><h2>입차 당일 전점 — 12/08 화요일 (대) — 미확인</h2>
+<p>시간대별 12/08 입차는 맥 오프라인으로 확인하지 못했습니다. 판독 후 v2로 채웁니다.</p>
+</div>
+
+<div class="card"><h2>오늘의 여주점 (12/9)</h2>
+<ul>
+<li><b>비발디 외국인 쇼핑 패키지 개시 (오늘 14:00~19:00):</b> 스키/썰매 연계 셔틀은 날씨로 12월 중순 연기됐으나 쇼핑 패키지는 오늘부터 운영. 원더트립 가이드 대표 1명이 안내데스크에서 번호표 대기 → 신분 확인 → 인원수대로 타포린백·마스크팩 각 1개 수령 → 구글 스프레드시트 수량 기재(운영기획팀 더블체크). 첫날 현장 대응 점검이 오늘 체크리스트 1순위.</li>
+<li><b>경쟁사 대비율 12월 1주차 (업무보고, 직전 확정 주보 유지):</b> 12월 계(12.1~6) H.김포 109.5%(전년 대비 −20.4%p), L.동부산 99.4%(표시값 기준 −9.2%p · 업무보고 기재 −9.3%p, 반올림 전 값 미확인). 연 누계(1.1~12.6) H.김포 112.6%(−1.7%p), L.동부산 103.6%(−3.0%p). 여주점+빌리지점 합산·언론사 노출 실적 기준. 신규 주보 수신 전 수치 유지.</li>
+<li><b>웨이팅 안내 강화 2건:</b> 홈페이지 입점 브랜드 상세 페이지 'WAITING SYSTEM' 태그 추가 개발 요청(운영기획팀 고객기획파트, 도움말 문구 ''WAITING SYSTEM'은 매장 운영 상황에 따라 영업시간 중 조기 마감될 수 있습니다'), 주차안내·이벤트 페이지 웨이팅 참여 9개 브랜드(프라다·몽클레르·구찌·버버리·보테가 베네타·생로랑·발렌시아가·나이키·폴로랄프로렌) 안내 문구 추가 요청(와일리, 수정 시안 2개 수신).</li>
+<li><b>크리스마스마켓 PDA 추가:</b> 12/11(금)부터 산타의 포스트 오피스 내 별도 판매 존에 PDA 1개 추가(기존 POS 8대 외), 계약서 반영 요청. 포스트오피스는 12/9 유지 확정으로 12/22 대표 방문 시 철거 없이 운영.</li>
+<li><b>오늘 마감·결정:</b> 2027 연간 제휴 내부 확정(발송 12/10), 테넌트팀 추가·2차 수정 요청 회신, 2주차 2차 취합·이미지컷 15:00, 송년회 중식(시간·장소 미명시), 비발디 패키지 첫날 운영 점검. 바이럴 수정 견적 1안/2안 검토(기한 없음).</li>
+<li><b>사은행사:</b> 12월 상시 제휴 삼성/신한 5%(12/01~31 금·토·일·공휴일 12일간, 총 예산 4,700만원)는 평일인 오늘(수) 미집행. 녹음방송 12/11~17 정상 송출 확인 완료.</li>
+<li><b>테넌트 확정:</b> 한성자동차 벤츠 팝업 12/31 계약 만료 퇴점 확정 — 12/30 영업 종료, 12/30 야간~12/31 야간 원복, 12/31 집기 반출, 세금계산서 1/7 오전. 레노마(YPV) 12/11~13, 탠디 가방 키오스크 ~12/13, 크리스마스 마켓(무드리) 금~일 ~12/27, 라이프워크·바버 임시매장 ~12/17 연장, 미샤 12/23 이동오픈·빈폴 12/17 착공(01/22 이동오픈). 미샤 535호 후속 DKNY(디자인 자료 12/11까지), 델라라나 328호 2027-01-22 오픈(206호 후속 휴고보스).</li>
+<li><b>12/8 운영 참고 (전일 저녁 보고):</b> 라운지 이용 271명(회원 76·동반 195, 음료 커피 138·차 20·주스 23·물 90, 디저트 271), 상품권 특이사항 없음.</li>
+<li><b>12월 주요 일정:</b> 12/10 제휴 발송·나이키·언더아머 홍보물·외국인 프로모션 등록 마감 · 12/11 보건소 점검·레노마 개시·E-COUPON 회신·PDA 가동 · 12/12~13 코치·투미 사은행사 · 12/13 경영전략 초안 마감 · 12/16 발표회 · 12/17 임시매장 종료·빈폴 착공 · 12/18 라코스테 오픈·FESTA 개시 · 12/22 대표이사 방문·영화사 미팅 · 12/23 미샤 오픈 · 12/24(목) 팸투어 · 12/30~31 벤츠 팝업 종료·반납.</li>
+<li><b>금일 5대 체크리스트 (업무보고 제안):</b> 비발디 패키지 첫날 안내데스크 프로세스 점검 · 부재중 업무보고·플리마켓 사건사고 보고서 첨부 4종 열람 · 2027 제휴 회신 마감 최종 점검 · 웨이팅 안내 반영 일정 확인 · 크리스마스마켓 PDA 계약 반영·판매존 준비.</li>
+</ul>
+<p class="meta">출처: [여주점 일일 업무보고] 2026-12-09 (Google Docs 1Wkqi-VKOon53FSRHs2sUJVOoInXeUIS3PZGQnjNdtTQ, 07:14 KST 기준), 로기 [일일 요약] 2026-12-09 (Outlook 09:04 녹음방송·바이럴 견적, 12/8 저녁 보충 MD 변경 2건).
+업무보고 첨부 바이너리(부재중 업무보고·사건사고 보고서) 세부 내용은 미확인으로 분리 명시 — 매출·입차 12/08 수치는 맥 오프라인으로 미확인.</p></div>
+
+<div class="card"><h2>수집 방법</h2>
+<p>Ego Lite(맥의 Chromium 브라우저 앱) 회사 Outlook — MicroStrategy 데일리리포트 4종 PDF 미리보기로 숫자 확인 (다운로드·인쇄 불가, DLP)이 정식 경로이나, 오늘은 맥북 오프라인(마지막 접속 2026-12-09 07:03 KST)으로 열 수 없었습니다.
+Aside 깨우기를 시도했으나 HOST_OFFLINE으로 실패했고, Gmail 전달본 검색(0건)·매출 시트·Supabase 재조회(12/07까지 입력)로도 12/08 수치를 얻을 수 없었습니다.
+로기 13:00 회차 판독을 지시 원장 행 43195103-2e9f-8197-bbf4-fa79f4ff38f2에 요청했고, 판독되면 v2로 수치를 채웁니다. 맥이 복구되면 뮤즈가 직접 판독합니다.
+쿠폰북 12/08 통계(안내데스크 메일 xlsx, 26년12월 시트 12/08 행)도 같은 사유로 미확인입니다.</p>
+<p class="foot">출처: 데일리리포트 4종 (기준일 20261208, 수치 미확인), 데일리리포트 4종 (기준일 20261207, 2026-12-08 확인분 표), 로기 [일일 요약] 2026-12-09 (Notion 페이지 43195103-2e9f-818e-8afb-e9e80576a1fd), [여주점 일일 업무보고] 2026-12-09 (Google Docs 1Wkqi-VKOon53FSRHs2sUJVOoInXeUIS3PZGQnjNdtTQ).</p>
+</div>
+
+</main></body></html>
