@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNS 분석 대시보드 (외부용)</title>
+<style>
+body{margin:0;font-family:'Noto Sans KR',sans-serif;background:#f4f4f5;color:#18181b}
+header{background:#fff;padding:20px 28px;border-bottom:1px solid #e4e4e7}
+h1{font-size:22px;margin:0} .sub{font-size:13px;color:#71717a;margin-top:6px}
+main{padding:24px 28px;max-width:1080px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:16px}
+.kpi .n{font-size:28px;font-weight:700} .kpi .l{font-size:13px;color:#71717a}
+section{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 14px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.bar-label{width:130px;flex:none} .bar-track{flex:1;background:#e4e4e7;border-radius:6px;height:14px;overflow:hidden}
+.bar-fill{display:block;height:100%} .bar-value{width:60px;text-align:right;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:8px 6px;border-bottom:1px solid #f0f0f0} td:last-child{text-align:right;font-weight:600}
+.note{font-size:13px;color:#71717a;line-height:1.6} .warn{color:#b45309;font-weight:600}
+summary.btn{cursor:pointer;display:inline-block;background:#0f766e;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:600;list-style:none}
+summary.btn::-webkit-details-marker{display:none}
+.brand-list{columns:2;column-gap:24px;font-size:14px;line-height:1.9;margin:14px 0 0;padding-left:20px}
+footer{padding:0 28px 28px;font-size:12px;color:#a1a1aa;line-height:1.6}
+</style></head><body>
+<header><h1>SNS 분석 대시보드 (외부용)</h1>
+<div class="sub">업데이트 2026-12-11 09:05 KST · 데이터 기준 2026-12-11 · 일일 루틴 JSON 반영 (common_5store, complaints, exclusive_list, five_store, platforms, sentiment, three_company, total_posts), 나머지는 2026-11-14 기준선</div></header>
+<main>
+
+<div class="kpis">
+<div class="kpi"><div class="n">1,013</div><div class="l">누적 포스트 (2026-10-01 이후)</div></div>
+<div class="kpi"><div class="n">90.1%</div><div class="l">긍정 913건</div></div>
+<div class="kpi"><div class="n">9.9%</div><div class="l">혼합 100건</div></div>
+<div class="kpi"><div class="n">28</div><div class="l">5개점 공통 브랜드</div></div>
+</div>
+<section><h2>채널별 포스트</h2><div class="bar-row"><span class="bar-label">Naver Blog</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#0f766e"></span></span><span class="bar-value">601</span></div><div class="bar-row"><span class="bar-label">Instagram</span><span class="bar-track"><span class="bar-fill" style="width:56%;background:#0f766e"></span></span><span class="bar-value">338</span></div><div class="bar-row"><span class="bar-label">Facebook</span><span class="bar-track"><span class="bar-fill" style="width:12%;background:#0f766e"></span></span><span class="bar-value">74</span></div></section>
+<section><h2>불만 요인 (혼합 100건 전수 분류)</h2><div class="bar-row"><span class="bar-label">웨이팅/대기줄</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#b45309"></span></span><span class="bar-value">56</span></div><div class="bar-row"><span class="bar-label">주차/교통</span><span class="bar-track"><span class="bar-fill" style="width:30%;background:#b45309"></span></span><span class="bar-value">17</span></div><div class="bar-row"><span class="bar-label">가격/할인 신뢰</span><span class="bar-track"><span class="bar-fill" style="width:20%;background:#b45309"></span></span><span class="bar-value">11</span></div><div class="bar-row"><span class="bar-label">동선/시설</span><span class="bar-track"><span class="bar-fill" style="width:12%;background:#b45309"></span></span><span class="bar-value">7</span></div><div class="bar-row"><span class="bar-label">기타</span><span class="bar-track"><span class="bar-fill" style="width:11%;background:#b45309"></span></span><span class="bar-value">6</span></div><div class="bar-row"><span class="bar-label">날씨/야외</span><span class="bar-track"><span class="bar-fill" style="width:5%;background:#b45309"></span></span><span class="bar-value">3</span></div></section>
+<section><h2>3사 브랜드 비교 (여주 · 김포 · 동부산)</h2><table><tr><td>여주</td><td>260</td></tr><tr><td>김포</td><td>229</td></tr><tr><td>동부산</td><td>417</td></tr></table>
+<p class="note">시흥은 3사 비교에서 제외됩니다.</p></section>
+<section><h2>신세계 5개점 브랜드 비교 (합계 1,055건)</h2><table><tr><td>여주</td><td>260</td></tr><tr><td>파주</td><td>278</td></tr><tr><td>시흥</td><td>190</td></tr><tr><td>부산</td><td>266</td></tr><tr><td>제주</td><td>61</td></tr></table>
+<p class="note">시흥은 5개점 비교에 포함됩니다. 5개점 여주 총계와 3사 여주 총계는 일치해야 합니다.</p></section>
+<section><h2>여주 카테고리별 브랜드</h2><table><tr><td>해외명품</td><td>56</td></tr><tr><td>스포츠/골프/아웃도어</td><td>47</td></tr><tr><td>컨템포러리</td><td>37</td></tr><tr><td>여성의류</td><td>28</td></tr><tr><td>남성의류</td><td>20</td></tr><tr><td>아동</td><td>19</td></tr><tr><td>기타</td><td>18</td></tr><tr><td>슈즈/핸드백</td><td>17</td></tr><tr><td>잡화</td><td>16</td></tr><tr><td>진/캐주얼/SPA</td><td>4</td></tr><tr><td>생활</td><td>2</td></tr></table>
+<p class="note">카테고리 합계와 여주 총계는 집계 기준이 달라 일치하지 않을 수 있습니다 (상장 수 기준과 고유 브랜드 기준이 다릅니다).</p></section>
+<section><h2>공통 · 단독 브랜드 (여주 ∩ 김포)</h2><table>
+<tr><td>공통</td><td>110</td></tr>
+<tr><td>여주 단독</td><td>149</td></tr>
+<tr><td>김포 단독</td><td>110</td></tr></table>
+<p class="note">공통 110개 기준. 별도 파일의 118건과는 대조가 보류 중입니다 (원본 파일 부재). 확인 전까지 110을 기준으로 씁니다.</p></section>
+<section><details><summary class="btn">익스클루시브 브랜드 20개 보기 (홈페이지 표기 기준)</summary><ul class="brand-list"><li>ACNE STUDIOS (아크네 스튜디오)</li><li>Brioni (브리오니)</li><li>Chloe (끌로에)</li><li>Colombo (콜롬보)</li><li>Eleventy (일레븐티)</li><li>GALLERIA OUTLET (갤러리아 아울렛)</li><li>Haribo Store (하리보스토어)</li><li>KENZO KIDS (겐조키즈)</li><li>KITON (키톤)</li><li>L&#x27;OCCITANE (록시땅)</li><li>LOEWE (로에베)</li><li>LORO PIANA (로로피아나)</li><li>LULULEMON (룰루레몬)</li><li>RECTO (렉토)</li><li>ROGER VIVIER (로저비비에)</li><li>S.I Beauty Club (S.I 뷰티클럽)</li><li>SALOMON (살로몬)</li><li>Stone Island (스톤아일랜드)</li><li>TOM FORD (톰포드)</li><li>WOOYOUNGMI (우영미)</li></ul></details><p class="note">홈페이지 입점 브랜드 상세에 EXCLUSIVE 배지가 표시된 여주점 브랜드입니다 (신세계사이먼 프리미엄 아울렛 단독 입점 브랜드). 5개점 비교 기준 여주 단독, 김포 비교의 여주 단독과는 집계 기준이 다릅니다.</p></section><section><h2>인스타그램 팔로워 (2026-11-13 기준)</h2><table>
+<tr><td>점포</td><td>팔로워</td><td>전일 대비</td></tr><tr><td>여주</td><td>236,837</td><td>-127</td></tr><tr><td>김포</td><td>66,012</td><td>-272</td></tr><tr><td>동부산</td><td>255,714</td><td>-12</td></tr></table></section>
+<section><h2>인사이트</h2><p class="note">인사이트 41건. 근거 원본은 일일 루틴 수집 후 익명 라벨(플랫폼+번호)로 표시됩니다.</p></section>
+</main>
+<footer>집계 범위: Instagram · Naver Blog · Facebook, 2026-10-01 이후 누적. 감성은 긍정/혼합으로만 분류합니다. 이 페이지는 집계 수치만 담고 원본 링크·캡처·개인정보를 포함하지 않습니다.</footer>
+</body></html>
