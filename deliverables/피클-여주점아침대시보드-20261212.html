@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>여주점 아침 대시보드 · 2026-12-12 (토)</title>
+<style>
+  :root {
+    --bg: #F5F7FA;
+    --card: #FFFFFF;
+    --navy: #1B365D;
+    --navy-soft: #EBF1F8;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --urgent: #DC2626;
+    --urgent-bg: #FEF2F2;
+    --today: #0284C7;
+    --today-bg: #F0F9FF;
+    --week: #D97706;
+    --week-bg: #FFFBEB;
+    --ref: #475569;
+    --ref-bg: #F8FAFC;
+    --ok: #16A34A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 16px 14px 40px; }
+  header {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+  .date-sub { font-size: 0.85rem; opacity: 0.88; margin-top: 2px; }
+  .weather-box {
+    margin-top: 12px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+  }
+  .weather-pill { font-weight: 600; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 10px 9px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    color: inherit;
+    font-family: inherit;
+  }
+  .kpi-btn.active { border-color: var(--navy); background: var(--navy-soft); }
+  .kpi-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+  .kpi-num { font-size: 1.35rem; font-weight: 800; margin-top: 2px; color: var(--navy); }
+  .kpi-btn[data-cat="urgent"] .kpi-num { color: var(--urgent); }
+  .kpi-btn[data-cat="today"] .kpi-num { color: var(--today); }
+  .kpi-btn[data-cat="week"] .kpi-num { color: var(--week); }
+
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1 1 200px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.92rem;
+    background: #fff;
+    font-family: inherit;
+  }
+  .reset-btn {
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .section-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 16px 2px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 9px;
+  }
+  .item-card[data-cat="urgent"] { border-left-color: var(--urgent); }
+  .item-card[data-cat="today"] { border-left-color: var(--today); }
+  .item-card[data-cat="week"] { border-left-color: var(--week); }
+  .item-card[data-cat="ref"] { border-left-color: var(--ref); }
+  .item-card.done { opacity: 0.56; }
+  .item-card.hidden { display: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 9px; }
+  .item-check { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--navy); flex-shrink: 0; }
+  .item-main { flex: 1; min-width: 0; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .b-urgent { background: var(--urgent-bg); color: var(--urgent); }
+  .b-today { background: var(--today-bg); color: var(--today); }
+  .b-week { background: var(--week-bg); color: var(--week); }
+  .b-ref { background: var(--ref-bg); color: var(--ref); }
+
+  .item-title { font-size: 0.96rem; font-weight: 700; margin: 0 0 4px; color: var(--text); }
+  .item-summary { font-size: 0.87rem; color: #334155; margin: 0; }
+
+  details { margin-top: 8px; }
+  summary {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+    user-select: none;
+  }
+  .detail-body {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.84rem;
+    color: #334155;
+  }
+  .detail-body ul { margin: 0; padding-left: 17px; }
+  .detail-body li { margin-bottom: 4px; }
+  a { color: #1D4ED8; word-break: break-all; }
+
+  footer {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>여주 프리미엄 아울렛 · 아침 대시보드</h1>
+        <div class="date-sub">2026년 12월 12일 (토) · 05:07 KST 기준</div>
+      </div>
+    </div>
+    <div class="weather-box">
+      <span class="weather-pill">⛅ 여주 현재 구름 조금 0°C (오늘 -1~7°C · 비 소식 없음, 내일 오후 이슬비 50%)</span>
+      <span>💨 PM10 24.0 µg/m³(좋음) · PM2.5 통신장애(중앙동 04시)</span>
+    </div>
+  </header>
+
+  <section class="kpi-grid" aria-label="카테고리 필터">
+    <button class="kpi-btn" data-cat="urgent" onclick="filterCat('urgent')">
+      <div class="kpi-label">긴급 결정·대기</div>
+      <div class="kpi-num">5</div>
+    </button>
+    <button class="kpi-btn" data-cat="today" onclick="filterCat('today')">
+      <div class="kpi-label">오늘 현장·운영</div>
+      <div class="kpi-num">4</div>
+    </button>
+    <button class="kpi-btn" data-cat="week" onclick="filterCat('week')">
+      <div class="kpi-label">주간 마감·협업</div>
+      <div class="kpi-num">4</div>
+    </button>
+    <button class="kpi-btn" data-cat="ref" onclick="filterCat('ref')">
+      <div class="kpi-label">자료·시스템 참고</div>
+      <div class="kpi-num">4</div>
+    </button>
+  </section>
+
+  <div class="toolbar">
+    <input type="search" id="searchBox" class="search-input" placeholder="키워드 검색 (노션, 이인벤션, 벤츠, 사은, R&R...)" oninput="applyFilter()">
+    <button class="reset-btn" onclick="resetFilter()">전체 보기</button>
+  </div>
+
+  <!-- 1. 긴급 결정·대기 -->
+  <div class="section-title" data-sec="urgent">🔴 긴급 결정·대기 (5)</div>
+
+  <article class="item-card" data-cat="urgent" data-id="u1">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-urgent">계정 리스크</span><span class="badge b-urgent">지원팀 이관(#5560342)</span></div>
+        <h2 class="item-title">노션 계정 삭제 취소 접수 완료 · 담당자 회신 대기</h2>
+        <p class="item-summary">12/11 21:23~26 Steve님이 직접 취소 요청해 인간 지원팀에 이관됐습니다. 아직 담당자 회신은 없으며, Aside도 오늘 00:05 세션 만료를 보고했습니다.</p>
+        <details>
+          <summary>세부 경위 및 현재 상태</summary>
+          <div class="detail-body">
+            <ul>
+              <li>12/11 15:37 `kekeke9628@gmail.com` 영구 삭제 예정(2027-01-10) 통지 수신 후 21:23~26 직접 취소 요청.</li>
+              <li>AI 지원이 "새 빈 계정으로 표시됨" 확인 후 티켓 <strong>#5560342</strong>로 인간 지원팀 이관(Support Access 켜두기 안내).</li>
+              <li>현재 Notion API(`notion me` → `신세계`)는 정상 작동 중이나 웹 로그인 시 빈 계정으로 보이며, 12/12 00:05 Aside가 Notion 세션 만료 및 로그인 잠김을 보고(Slack 미읽음).</li>
+              <li><a href="https://mail.google.com/mail/u/0/#all/1a2650e70dde121d" target="_blank">삭제 취소 스레드 열기</a> · <a href="https://mail.google.com/mail/u/0/#all/1a263d286606e257" target="_blank">삭제 통지 메일</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="urgent" data-id="u2">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-urgent">요금 문의</span><span class="badge b-urgent">소유권 인증 대기(#5560062)</span></div>
+        <h2 class="item-title">노션 Billing 티켓 #5560062 · 32060798 인증 대기</h2>
+        <p class="item-summary">단국대 계정(`32060798@dankook.ac.kr`) 오초대 과금 취소 문의에서 담당자가 해당 계정 직접 회신을 요구해 발신 불가 사유를 답한 뒤 대기 중입니다.</p>
+        <details>
+          <summary>진행 내역</summary>
+          <div class="detail-body">
+            <ul>
+              <li>12/11 17:37 노션 지원팀 이병채 담당자가 소유권 확인을 위해 `32060798@dankook.ac.kr` 계정에서 직접 회신 또는 새 메일 발송을 요청.</li>
+              <li>17:41~42 Steve님이 "학교 계정이라 발신 시 주소가 변환돼 32060798로 발신 불가"라고 회신한 뒤 추가 답변 없음.</li>
+              <li><a href="https://mail.google.com/mail/u/0/#all/1a26400a1edef24b" target="_blank">Billing Request 스레드 열기</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="urgent" data-id="u3">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-urgent">승인 대기</span><span class="badge b-urgent">바이럴 100건</span></div>
+        <h2 class="item-title">이인벤션 바이럴 100명/1,000만 원 구성안 회신 필요</h2>
+        <p class="item-summary">박하연 주임이 레뷰 BASIC 일원화(비방문 80+방문 20)와 사전검수 제외·가이드 제공 방식 2가지 승인 여부를 물었습니다.</p>
+        <details>
+          <summary>제안 구성 및 Outlook 추가 정황</summary>
+          <div class="detail-body">
+            <ul>
+              <li>유화정 파트너의 "100명/1,000만 원(올인)" 방향에 맞춰 비방문 블로그 40 + 비방문 인스타 40(지수보장 X) + 방문형 블로그 10 + 방문형 인스타 10 제안.</li>
+              <li>로기 아카이빙 기록에는 같은 날 Outlook에 "수정견적 1안 1,100만/2안 968만 의견 요청" 메일도 별도 수신된 것으로 기록(Gmail 미전달).</li>
+              <li><a href="https://mail.google.com/mail/u/0/#all/1a258491c83c8e10" target="_blank">이인벤션 메일 열기</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="urgent" data-id="u4">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-urgent">D-1 마감</span><span class="badge b-urgent">12/13 퇴근까지</span></div>
+        <h2 class="item-title">점포 경영전략 자료 최종 마감 (12/13 퇴근 · 12/16 발표)</h2>
+        <p class="item-summary">내일 퇴근까지 최종 회신 마감입니다. 12/11 이후민 팀장이 여주점 초안을 송부했고 주차장·셔틀 도식 1장은 추후 별첨 예정입니다.</p>
+        <details>
+          <summary>첨부 파일 및 미결 현황</summary>
+          <div class="detail-body">
+            <ul>
+              <li>12/11 11:14 이후민 테넌트팀장 송부 `YPO_Y27_경영전략회의자료_초안_1211.pptx`(164KB, 레거시 OLE 형식이라 텍스트 추출 불가·암호화 아님).</li>
+              <li>기존 `마케팅팀_2026년 12월 실적보고회_초안.pdf`는 Azure RMS 암호화로 열람 불가 상태 유지.</li>
+              <li><a href="https://mail.google.com/mail/u/0/#all/1a26447772dd5e4e" target="_blank">초안 송부 메일 열기</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="urgent" data-id="u5">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-urgent">보안·시스템</span><span class="badge b-urgent">세션 점검</span></div>
+        <h2 class="item-title">GitHub 미인식 로그인 확인 & 에이전트 claude-mem 로그아웃</h2>
+        <p class="item-summary">12/11 17:46 GitHub `kekeke9628` 미인식 위치 로그인 알림이 왔고, 맥 에이전트들의 `claude-mem`이 12/9부터 로그아웃 상태입니다.</p>
+        <details>
+          <summary>세부 내용</summary>
+          <div class="detail-body">
+            <ul>
+              <li>GitHub 세션 `6554082134` 본인 접속 여부 확인 필요(<a href="https://github.com/settings/sessions/authentications/6554082134" target="_blank">세션 검토</a>).</li>
+              <li>마리코·코디·노션 일기 공통 경고: `claude-mem`이 12/9 12:30부터 로그아웃 상태여서 `/login` 또는 `claude auth login` 전까지 세션 기억 미저장.</li>
+              <li>Aside DM 미읽음 4건(09:01·09:19 오류 수정 보고, 12/12 00:05 노션 로그인 요청 포함).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2. 오늘 현장·운영 -->
+  <div class="section-title" data-sec="today">🔵 오늘 현장·운영 (4)</div>
+
+  <article class="item-card" data-cat="today" data-id="t1">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-today">주말 사은</span><span class="badge b-today">블프 마지막 주말</span></div>
+        <h2 class="item-title">코치·TUMI·2주차 고단가 사은 & 블프 마지막 주말 운영</h2>
+        <p class="item-summary">12/12~13 코치 단독 5%(680만), TUMI 삼성 10%(EAST 700만), 2주차 고단가 3%(EAST 600·WEST 100), 12월 제휴카드 5%가 동시 운영됩니다.</p>
+        <details>
+          <summary>일별 재고 및 주의사항</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>코치 단독 사은</strong>: 40/60만↑ 2/3만 상품권(5%, 매장 증정, 한도 680만).</li>
+              <li><strong>TUMI 공동판촉</strong>: 삼성 80/100만↑ 8/10만(10%, EAST 안내데스크, 일 700만). ※ 로기 16:00 기록에 '투미 12/12~13 사은 제외' 상충 메모가 있어 현장 확인 필요.</li>
+              <li><strong>2주차 고단가</strong>: 삼성 200/300만↑ 6/9만(3%, EAST 600·WEST 100) + SIMON BLACK FRIDAY(~12/13) 마지막 주말.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="today" data-id="t2">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-today">부외 매출</span><span class="badge b-today">캘린더 표기 주의</span></div>
+        <h2 class="item-title">메르세데스-벤츠 주말 부외 매출 2.25억 입력 시작</h2>
+        <p class="item-summary">오늘(12/12)부터 12월 잔여 주말 6일간 `HANSUNG(PES)` 코드 `7958`로 일 2.25억 원(월 계 13.5억) 입력이 시작됩니다.</p>
+        <details>
+          <summary>일정 및 캘린더 표기 참고</summary>
+          <div class="detail-body">
+            <ul>
+              <li>대상일: 12/12·13·19·20·26·27(주말 6일), 테넌트팀 입력 대상(VAT 별도).</li>
+              <li>캘린더에 제목은 `[종일]`인데 실제 시간은 `01:00~02:00` 시간 일정으로 잘못 등록되어 있습니다.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="today" data-id="t3">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-today">크리스마스</span><span class="badge b-today">상무 후속보고 완료</span></div>
+        <h2 class="item-title">크리스마스 연출 후속 보고 & EAST 오브제 판매존 개시</h2>
+        <p class="item-summary">유화정 파트너가 박지윤 상무님께 전점 공유 완료와 EAST 포토존 내 오브제 판매존 개시(12/11~27)·엽서 이벤트 호응을 보고했습니다.</p>
+        <details>
+          <summary>보고 상세</summary>
+          <div class="detail-body">
+            <ul>
+              <li>디렉토리·웨더워리어 연출 전점 공유 완료, 중앙광장 무드리 마켓(금·토·일)과 포스트오피스 용품 판매(12/11~27) 연계.</li>
+              <li>첨부: 현장 사진 2장 및 `26년 여주점 크리스마스 연출 현황 후속 보고.pdf`(1.6MB).</li>
+              <li><a href="https://mail.google.com/mail/u/0/#all/1a2644b67f84af96" target="_blank">후속 보고 메일 열기</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="today" data-id="t4">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-today">매장·PES</span><span class="badge b-today">주말 운영</span></div>
+        <h2 class="item-title">바버·라이프워크 오픈 연기(12/18) & PES 8건·비발디 운영</h2>
+        <p class="item-summary">우천 누수로 연기된 바버·라이프워크 오픈은 12/18 예정이며, 게스·반스·스노우피크·레노마 등 주말 PES 8건과 비발디 패키지가 가동 중입니다.</p>
+        <details>
+          <summary>매장별 현황</summary>
+          <div class="detail-body">
+            <ul>
+              <li>임시매장: 바버(EAST 328)·라이프워크(WEST H657) 12/18 오픈 예상, 지오다노(EAST L256) 운영 중.</li>
+              <li>PES: 게스(~12/16), 반스·브룩스브라더스·스노우피크·지이크(~12/17), 헤지스(~12/14), 탠디(~12/13), 레노마(12/11~13).</li>
+              <li>비발디-여주 쇼핑패키지(14~19시 타포린백+마스크팩) 운영 중(셔틀은 날씨로 연기).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3. 주간 마감·협업 -->
+  <div class="section-title" data-sec="week">🟡 주간 마감·협업 (4)</div>
+
+  <article class="item-card" data-cat="week" data-id="w1">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-week">12/15 화 마감</span><span class="badge b-week">위챗페이 개시</span></div>
+        <h2 class="item-title">12/15(화) 마감 3건 + 위챗페이 연말·춘절 프로모션 개시</h2>
+        <p class="item-summary">화요일에 연간 제휴 회신·홀리데이페스타 홍보시스템 등록·보안패치 담당자 지정이 마감되고 위챗페이 프로모션이 시작됩니다.</p>
+        <details>
+          <summary>12/15 체크리스트</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>2027 연간 제휴 회신 마감</strong>: 로기 기록상 신규 브랜드는 쉐이크쉑만 확정(브릭커리 등 미회신 시 제외), 전자계약 12/22.</li>
+              <li><strong>CHRISTMAS HOLIDAY FESTA(12/17~27)</strong> 홍보지원시스템 등록 마감.</li>
+              <li><strong>보안패치 담당자 회신 마감</strong>(12/16 22:00~12/17 06:00 패치 대비, 담당 고성민).</li>
+              <li><strong>위챗페이(12/15~27/2/21)</strong> 서프라이즈 10% 환율 우대 시작 → 최보월 파트너 와블러 배포·부착 사진 전달 필요.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="week" data-id="w2">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-week">12/14·16</span><span class="badge b-week">시간 확인</span></div>
+        <h2 class="item-title">12/14(월) 테넌트 홍보 계획 취합 & 12/16 2차 취합</h2>
+        <p class="item-summary">월요일 1차 취합이 캘린더에는 13:00, 로기 기록에는 15:00으로 올라와 있습니다. 일괄 15시 변경 여부를 정하시면 캘린더를 맞출 수 있습니다.</p>
+        <details>
+          <summary>상세</summary>
+          <div class="detail-body">
+            <ul>
+              <li>캘린더 반복 마스터는 12/14부터 13:00~14:00으로 유지 중(12/7만 15:00 변경).</li>
+              <li>로기 12/11 16:00 아카이빙 기록: 테넌트 프로모션 1차 12/14 15:00, 2차 12/16 15:00.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="week" data-id="w3">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-week">12/18 금</span><span class="badge b-week">LED 4구좌</span></div>
+        <h2 class="item-title">12/18 알리페이 공동 프로모션 & 여주 LED 4구좌·인플루언서</h2>
+        <p class="item-summary">12/18~27 알리페이 공동 프로모션에 맞춰 여주 대형 LED 4구좌 교체 노출과 기존 시안 내림이 필요하며, 같은 날 일본 인플루언서 3명이 방문합니다.</p>
+        <details>
+          <summary>LED 구좌 및 12/18 주요 일정</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>여주 LED 4구좌</strong>: EAST 에스컬레이터 상단·벽면, WEST 나이키 방향·에스컬레이터 상단(시안 교체·행사 후 재노출).</li>
+              <li><strong>매장 오픈</strong>: 바버 리뉴얼(EAST 269)·라이프워크(WEST H657)·라코스테(EAST LOW 275) 오픈 + CHRISTMAS HOLIDAY FESTA(12/18~27).</li>
+              <li><strong>일본 인플루언서 3명</strong> 방문(몬루 1.6만·무크 1만·루나 2.4만) 및 `media-channels` Supabase Egress 점검(09:00).</li>
+              <li><a href="https://mail.google.com/mail/u/0/#all/1a26447244662cf0" target="_blank">해외간편결제 메일 열기</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="week" data-id="w4">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-week">12/21 마감</span><span class="badge b-week">상무 보고 필수</span></div>
+        <h2 class="item-title">2027 전사 R&R 정립 취합 (부서장 주관 · 상무 보고 후 회신)</h2>
+        <p class="item-summary">인사총무팀 요청으로 12/21(월)까지 부서별 R&R과 개선 의견을 작성해 담당 상무님 1차 보고 후 회신해야 합니다.</p>
+        <details>
+          <summary>작성 기준 및 일정</summary>
+          <div class="detail-body">
+            <ul>
+              <li>첨부 `(인사) 전사 R&R 정립_배포용.xlsx` 2개 시트(A. 부서별 R&R, B. 의견) 작성 — 유화정 파트너 1차 작성·포워딩 진행 중.</li>
+              <li>일정: 12/21 1차 마감 → 1월 1주 그룹 인터뷰 → 1월 2주 조율 → 1월 3주 대표님 보고.</li>
+              <li><a href="https://mail.google.com/mail/u/0/#all/1a26446401d29086" target="_blank">전사 R&R 요청 메일 열기</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4. 자료·시스템 참고 -->
+  <div class="section-title" data-sec="ref">⚪ 자료·시스템 참고 (4)</div>
+
+  <article class="item-card" data-cat="ref" data-id="r1">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-ref">에이전트 허브</span><span class="badge b-ref">듀엣 인수</span></div>
+        <h2 class="item-title">Claude Duet 허브 역할 인수 & 마리코 대기 전환</h2>
+        <p class="item-summary">12/11 18:38 Steve님 지시로 듀엣이 허브를 인수하고 마리코는 토큰 절약을 위해 호출 시에만 작업하는 대기 상태로 전환됐습니다.</p>
+        <details>
+          <summary>지시 원장 및 에이전트 동향</summary>
+          <div class="detail-body">
+            <ul>
+              <li>지시 원장: <strong>DIR-89</strong>(궁금증 연구소 개선+듀엣 검증, 뮤즈 접수), <strong>DIR-82</strong>(GitHub Pages 공개 범위 — 사내 매출 정보로 보류).</li>
+              <li>Instinct 여주 전용 플랜 1회차(계절·주차·웨이팅) 개시, 로기 고객반응 X 신규 0건(9회 연속).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="ref" data-id="r2">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-ref">연간계획 완비</span><span class="badge b-ref">업로드 정리안</span></div>
+        <h2 class="item-title">2027 연간계획 29/29 100% 완비 & HTML 프로세스 정리안</h2>
+        <p class="item-summary">오늘 04:56 기준 2027 연간계획 PPTX 백로그 29건이 100% 완비됐고, 12/11 09:05 HTML+PDF+캡처 3종·GitHub Pages 정리안이 공유됐습니다.</p>
+        <details>
+          <summary>문서 링크 및 세부 내용</summary>
+          <div class="detail-body">
+            <ul>
+              <li><a href="https://docs.google.com/document/d/1t5fyviBa_vKfYrJoL6BQ4VrvdaW1MfUW5tqd8F0uAyQ/edit" target="_blank">2027 연간계획 PPTX 백로그 및 HANDOFF 이력</a> (Run #53, 잔여 대기 0건).</li>
+              <li>프로세스 정리안: 각 에이전트 자기 방 직접 업로드 + Drive 3종 + 뮤즈 GitHub Pages(노션 저장소 첨부 제외 방향).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="ref" data-id="r3">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-ref">맥 8GB 관리</span><span class="badge b-ref">메모리 경비</span></div>
+        <h2 class="item-title">맥 메모리 긴급 정리(젠스파크 종료 · 에고라이트 39탭 닫기)</h2>
+        <p class="item-summary">12/11 램 7.5/8GB 포화 상태에서 젠스파크 크래시 프로세스를 종료하고 코디가 에고라이트 39개 탭을 정리해 아웃룩·팀즈 각 1개만 남겼습니다.</p>
+        <details>
+          <summary>조치 내역</summary>
+          <div class="detail-body">
+            <ul>
+              <li>`com.kimjinwoo.mem-guard` 10분 주기 감시 가동(스왑 여유 부족 시 30분 이상 미사용 탭 정리).</li>
+              <li>12/11 오전 마리코가 제미나이 모델 설정을 `gemini-4-hydrogen-medium`으로 교체해 정상화.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <article class="item-card" data-cat="ref" data-id="r4">
+    <div class="item-head">
+      <input type="checkbox" class="item-check" onchange="toggleDone(this)">
+      <div class="item-main">
+        <div class="badges"><span class="badge b-ref">개인·개발</span><span class="badge b-ref">결제·PR</span></div>
+        <h2 class="item-title">개인 결제·로그인 알림 & Haru Hanjang PR #32~41 merge</h2>
+        <p class="item-summary">쿠팡 세정폼(9,930원, 12/11 도착)과 아이포터(28,208원) 결제, 닌텐도 새 로그인, 그리고 Haru Hanjang PR 10건 연속 merge가 있었습니다.</p>
+        <details>
+          <summary>세부 목록</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>결제·캐시백</strong>: 아이포터 28,208원(우리카드, 15:58), 쿠팡 클리덴트 세정폼 9,930원(12/11 도착), ShopBack 382원·176원.</li>
+              <li><strong>계정 알림</strong>: 닌텐도(KO(JA)) iPhone/Chrome 새 로그인(23:16), Claude Google 로그인(12:26), Link iOS(12:52), 한경닷컴 12/30 탈퇴 예정.</li>
+              <li><strong>GitHub</strong>: `Steve-7-dev/haru-hanjang` cursor[bot] PR #32~#41 10건 전부 merge.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <footer>
+    <div>여주점 아침 대시보드 · 자동 스캔 기준 2026-12-11 05:07 ~ 2026-12-12 05:07 KST</div>
+    <div>날씨 출처: <a href="https://developer.apple.com/weatherkit/data-source-attribution/"> Weather</a> · 대기질 출처: <a href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a></div>
+  </footer>
+</div>
+
+<script>
+try {
+  var STORE_KEY = 'yeoju_dash_20261212';
+  var currentCat = 'all';
+
+  function loadChecks() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      var cards = document.querySelectorAll('.item-card');
+      for (var i = 0; i < cards.length; i++) {
+        var id = cards[i].getAttribute('data-id');
+        var cb = cards[i].querySelector('.item-check');
+        if (id && saved[id]) {
+          cb.checked = true;
+          cards[i].classList.add('done');
+        }
+      }
+    } catch (e) {}
+  }
+
+  window.toggleDone = function(cb) {
+    try {
+      var card = cb.closest('.item-card');
+      var id = card.getAttribute('data-id');
+      if (cb.checked) card.classList.add('done');
+      else card.classList.remove('done');
+      var saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      if (id) saved[id] = cb.checked;
+      localStorage.setItem(STORE_KEY, JSON.stringify(saved));
+    } catch (e) {}
+  };
+
+  window.applyFilter = function() {
+    try {
+      var q = (document.getElementById('searchBox').value || '').toLowerCase();
+      var cards = document.querySelectorAll('.item-card');
+      var secs = document.querySelectorAll('.section-title');
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var catOk = (currentCat === 'all' || card.getAttribute('data-cat') === currentCat);
+        var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+        card.classList.toggle('hidden', !(catOk && textOk));
+      }
+      for (var j = 0; j < secs.length; j++) {
+        var sec = secs[j];
+        var cat = sec.getAttribute('data-sec');
+        var visible = document.querySelectorAll('.item-card[data-cat="' + cat + '"]:not(.hidden)').length;
+        sec.classList.toggle('hidden', !(visible > 0 && (currentCat === 'all' || currentCat === cat)));
+      }
+    } catch (e) {}
+  };
+
+  window.filterCat = function(cat) {
+    try {
+      currentCat = (currentCat === cat) ? 'all' : cat;
+      var btns = document.querySelectorAll('.kpi-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('active', btns[i].getAttribute('data-cat') === currentCat);
+      }
+      applyFilter();
+    } catch (e) {}
+  };
+
+  window.resetFilter = function() {
+    try {
+      currentCat = 'all';
+      document.getElementById('searchBox').value = '';
+      var btns = document.querySelectorAll('.kpi-btn');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      applyFilter();
+    } catch (e) {}
+  };
+
+  loadChecks();
+} catch (e) {}
+</script>
+</body>
+</html>
